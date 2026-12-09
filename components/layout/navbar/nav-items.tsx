@@ -94,7 +94,7 @@ export default function NavItems({ menu }: { menu: Menu[] }) {
         onMouseLeave={() => setHoverIndex(null)}
       >
         <Image
-          src="/dachshund.svg"
+          src="/black-sit-dachshund.svg"
           alt=""
           aria-hidden="true"
           width={56}
