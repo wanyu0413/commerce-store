@@ -6,14 +6,17 @@ import WiggleWords from './wiggle-words';
 const features = [
     {
         name: 'Spine Support',
+        icon: '/gold-stretch-dachshund.svg',
         description: 'Rigid support integrated into the top panel to help prevent IVDD issues.',
     },
     {
         name: 'Deep Chest Fit',
+        icon: '/brown-stretch-dachshund.svg',
         description: 'Specifically tailored panels for the unique deep-chest dachshund ribcage.',
     },
     {
         name: 'No-Choke Design',
+        icon: '/black-stretch-dachshund.svg',
         description: 'Lower neck cut-out distributes pressure away from the sensitive trachea.',
     },
 ];
@@ -42,6 +45,7 @@ export function Features() {
                     {features.map((feature) => (
                         <TiltCard
                             key={feature.name}
+                            icon={feature.icon}
                             className="flex flex-col aspect-[378/222] bg-black/25 rounded-[40px] p-10"
                         >
                             <dt className={`${slackey.className} text-[26px] leading-none tracking-wide text-(--color-neutral-gray-blue)`}>

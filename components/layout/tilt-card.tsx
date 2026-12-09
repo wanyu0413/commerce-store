@@ -7,9 +7,11 @@ import { ReactNode, useRef, useState } from "react";
 // .tilt-card* in globals.css for the actual transform/transition rules this feeds.
 export default function TiltCard({
   className,
+  icon,
   children,
 }: {
   className?: string;
+  icon?: string;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -49,14 +51,16 @@ export default function TiltCard({
     >
       <div className={`tilt-card ${className ?? ""}`}>
         <div className="tilt-card-info">
-          <Image
-            src="/gold-stretch-dachshund.svg"
-            alt=""
-            aria-hidden="true"
-            width={96}
-            height={85}
-            className="h-20 w-auto"
-          />
+          {icon && (
+            <Image
+              src={icon}
+              alt=""
+              aria-hidden="true"
+              width={96}
+              height={85}
+              className="h-20 w-auto"
+            />
+          )}
           {children}
         </div>
       </div>
