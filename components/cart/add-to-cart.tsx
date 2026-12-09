@@ -5,9 +5,9 @@ import { Product, ProductVariant } from "lib/shopify/types";
 import { useSearchParams } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 import { useCart } from "./cart-context";
-import DogMask from "./dog-mask";
+import DogImage from "./dog-image";
 
-function DogMaskButton({
+function DogButton({
   label,
   ariaLabel,
   disabled,
@@ -26,13 +26,13 @@ function DogMaskButton({
       aria-label={ariaLabel}
       disabled={disabled}
       {...handlers}
-      className="relative w-full flex items-center justify-center gap-3 bg-neutral-800 text-neutral-400 py-[12px] px-[20px] rounded-[9999px] font-bold cursor-not-allowed opacity-50"
+      className="relative w-full flex items-center justify-center gap-3 bg-neutral-800 text-neutral-400 py-[18px] px-[20px] rounded-[9999px] font-bold cursor-not-allowed opacity-50"
     >
       <span className="font-sans text-[16px] uppercase tracking-wider">
         {label}
       </span>
       <div className="absolute right-[10%] top-1/2 -translate-y-[70%] w-[120px] aspect-[579/348]">
-        <DogMask url="/tail_faster-mask-still.webp" color="currentColor" />
+        <DogImage url="/brown-stand-dachshund-still.webp" />
       </div>
     </button>
   );
@@ -47,7 +47,7 @@ function SubmitButton({
 }) {
   if (!availableForSale) {
     return (
-      <DogMaskButton
+      <DogButton
         label="Out Of Stock"
         ariaLabel="Out Of Stock"
         disabled
@@ -58,7 +58,7 @@ function SubmitButton({
 
   if (!selectedVariantId) {
     return (
-      <DogMaskButton
+      <DogButton
         label="Add To Cart"
         ariaLabel="Please select an option"
         disabled
@@ -73,29 +73,29 @@ function SubmitButton({
 function LiveSubmitButton() {
   const [isHovered, setIsHovered] = useState(false);
 
-  // Warm the browser's cache/decoder for the animated mask ahead of time, so
+  // Warm the browser's cache/decoder for the animated dog ahead of time, so
   // the very first hover doesn't stall on fetching+decoding it on demand.
   useEffect(() => {
     const img = new window.Image();
-    img.src = "/tail_faster-mask.webp";
+    img.src = "/brown-stand-dachshund.webp";
   }, []);
 
-  const maskUrl = isHovered
-    ? "/tail_faster-mask.webp"
-    : "/tail_faster-mask-still.webp";
+  const dogUrl = isHovered
+    ? "/brown-stand-dachshund.webp"
+    : "/brown-stand-dachshund-still.webp";
 
   return (
     <button
       aria-label="Add to cart"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="neumorphic-surface btn-primary-lift relative w-full flex items-center justify-center gap-3 py-[12px] px-[20px] text-(--color-neutral-gray-blue) hover:text-(--color-campfire)"
+      className="group neumorphic-surface btn-primary-lift relative w-full flex items-center justify-center gap-3 py-[18px] px-[20px] text-(--color-neutral-gray-blue) hover:text-(--color-campfire)"
     >
       <span className="font-sans z-10 text-[16px] uppercase tracking-wider">
         Add To Cart
       </span>
-      <div className="absolute right-[10%] top-1/2 -translate-y-[70%] w-[120px] aspect-[579/348]">
-        <DogMask url={maskUrl} color={isHovered ? "var(--color-neutral-gray-blue)" : "var(--color-campfire)"} className="transition-colors duration-300 ease-in-out" />
+      <div className="absolute right-[10%] top-1/2 -translate-y-[70%] w-[120px] aspect-[579/348] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-2">
+        <DogImage url={dogUrl} />
       </div>
     </button>
   );

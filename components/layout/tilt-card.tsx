@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { ReactNode, useRef, useState } from "react";
 
 // Mouse position relative to card center drives a tilt (--rx/--ry) — see
@@ -47,7 +48,17 @@ export default function TiltCard({
       }
     >
       <div className={`tilt-card ${className ?? ""}`}>
-        <div className="tilt-card-info">{children}</div>
+        <div className="tilt-card-info">
+          <Image
+            src="/gold-stretch-dachshund.svg"
+            alt=""
+            aria-hidden="true"
+            width={96}
+            height={85}
+            className="h-20 w-auto"
+          />
+          {children}
+        </div>
       </div>
     </div>
   );

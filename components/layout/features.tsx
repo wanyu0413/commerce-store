@@ -33,7 +33,7 @@ export function Features() {
                             className={`${josefinSans.className} text-[clamp(40px,4.8vw,72px)] leading-[1.3] [--scroll-fill-color:var(--color-neutral-gray-blue)]`}
                         />
                         {/* Subtitle tucked over the title's bottom-right corner. */}
-                        <p className={`${slackey.className} absolute right-0 bottom-0 translate-x-[20%] translate-y-[45%] -rotate-6 whitespace-nowrap text-[clamp(20px,2.4vw,36px)] leading-none text-(--color-campfire)`}>
+                        <p className={`${slackey.className} absolute right-0 bottom-0 md:translate-x-[20%] translate-y-[45%] -rotate-6 whitespace-nowrap text-[clamp(20px,2.4vw,36px)] leading-none text-(--color-campfire)`}>
                             <WiggleWords text="for long bodies' health" />
                         </p>
                     </div>

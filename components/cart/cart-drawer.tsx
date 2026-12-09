@@ -15,7 +15,7 @@ import { useFormStatus } from "react-dom";
 import { createCartAndSetCookie, redirectToCheckout } from "./actions";
 import { useCart } from "./cart-context";
 import { DeleteItemButton } from "./delete-item-button";
-import DogMask from "./dog-mask";
+import DogImage from "./dog-image";
 import { EditItemQuantityButton } from "./edit-item-quantity-button";
 
 type MerchandiseSearchParams = {
@@ -227,16 +227,16 @@ function CheckoutButton() {
   const { pending } = useFormStatus();
   const [isHovered, setIsHovered] = useState(false);
 
-  // Warm the browser's cache/decoder for the animated mask ahead of time, so
+  // Warm the browser's cache/decoder for the animated dog ahead of time, so
   // the very first hover doesn't stall on fetching+decoding it on demand.
   useEffect(() => {
     const img = new window.Image();
-    img.src = "/tail_faster-mask.webp";
+    img.src = "/brown-stand-dachshund.webp";
   }, []);
 
-  const maskUrl = isHovered
-    ? "/tail_faster-mask.webp"
-    : "/tail_faster-mask-still.webp";
+  const dogUrl = isHovered
+    ? "/brown-stand-dachshund.webp"
+    : "/brown-stand-dachshund-still.webp";
 
   return (
     <button
@@ -244,7 +244,7 @@ function CheckoutButton() {
       disabled={pending}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className="neumorphic-surface btn-primary-lift relative flex w-full items-center justify-center gap-3 px-[20px] py-[12px] text-(--color-neutral-gray-blue) hover:text-(--color-campfire) disabled:cursor-not-allowed disabled:opacity-60"
+      className="group neumorphic-surface btn-primary-lift relative flex w-full items-center justify-center gap-3 px-[20px] py-[18px] text-(--color-neutral-gray-blue) hover:text-(--color-campfire) disabled:cursor-not-allowed disabled:opacity-60"
     >
       {pending ? (
         <LoadingDots className="bg-white" />
@@ -255,12 +255,8 @@ function CheckoutButton() {
           >
             Proceed to Checkout
           </span>
-          <div className="absolute right-[10%] top-1/2 aspect-[579/348] w-[120px] -translate-y-[70%]">
-            <DogMask
-              url={maskUrl}
-              color={isHovered ? "var(--color-neutral-gray-blue)" : "var(--color-campfire)"}
-              className="transition-colors duration-300 ease-in-out"
-            />
+          <div className="absolute right-[10%] top-1/2 aspect-[579/348] w-[120px] -translate-y-[70%] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-x-2">
+            <DogImage url={dogUrl} />
           </div>
         </>
       )}
