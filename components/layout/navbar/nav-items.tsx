@@ -90,7 +90,7 @@ export default function NavItems({ menu }: { menu: Menu[] }) {
         <LogoSquare />
       </Link>
       <div
-        className="relative mt-10 flex flex-1 border-t border-(--color-campfire)"
+        className="relative mt-10 flex flex-1 border-t-4 border-(--color-campfire)"
         onMouseLeave={() => setHoverIndex(null)}
       >
         <Image
